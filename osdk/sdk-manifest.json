@@ -1,0 +1,82 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-611-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco6113",
+  "ontologySha256": "9b49d63e920b7b48dafcee2dd24cb5321e631d8131258a2129ea02a3506feb0b",
+  "ontologyMetadataSha256": "a96bf5d485970f5bc144011ff8d2a35318bc6c9ec6507b178fc1b1deb589dafe",
+  "sdkTreeSha256": "7b5f528ddd4765a6a87d57dd3f622aa4a5aea356a09f8ec8e26649bd2cb143f2",
+  "fileCount": 18,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "f7b25822ee0d6260b8b36cbf8688781b4ed155a02ee294cf3e0f721861eb23dd"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "442695508bd8524cff7953c061bc5adb59f07e97a0136319e33fda393adffd7d"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "251146687de5938534f95640ec9b1759b28ea95ce50fa6984ebe9791e228c32a"
+    },
+    {
+      "path": "sdk/ontology/actions/assignCrewToTask.ts",
+      "sha256": "82b0a55f3f0cdac13066f6d15e4e1cf78c80dfe7627e0238191e35b306216de8"
+    },
+    {
+      "path": "sdk/ontology/actions/completeGrowingTask.ts",
+      "sha256": "168e63c204b85f5d58832c9120af2171bd5c1b291ca3538f2d3786880cde0c25"
+    },
+    {
+      "path": "sdk/ontology/actions/createSupplyOrder.ts",
+      "sha256": "c6a1cd4c557c0dd0b742e87007572a2123d740d9c8d45ea420578022f77351b5"
+    },
+    {
+      "path": "sdk/ontology/actions/escalateGovernorDecision.ts",
+      "sha256": "3cfe64bfca3b10b7097a02d852bf6434587a7471eac2b265c6d08173c0eb2f31"
+    },
+    {
+      "path": "sdk/ontology/actions/registerNewCrewMember.ts",
+      "sha256": "215d915d78df26841e351a3584b52afa2f2e54dfe25a9a9b111817bd176e1615"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "6cc45a430e741f851122efa2b50aa283711e649feb96e9f97208042132e3eec5"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "a37c159281880eae69fc606fff14226db52caedfa803be46ce942032ac075037"
+    },
+    {
+      "path": "sdk/ontology/objects/CrewMember.ts",
+      "sha256": "7fad1cf57921952dfc9bb69b485894542c45931433c455fb5fd86c6c2c238e23"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernorDecision.ts",
+      "sha256": "6afd7c0be7a0ffc7645289b0c16d528dd904f2a5d23bf4fa77b2aa068108006d"
+    },
+    {
+      "path": "sdk/ontology/objects/GrowingTask.ts",
+      "sha256": "1a2f5d723cba5a76f6dede0c8ec64ebe56d156f11a8b764cd4ba9c85b0446266"
+    },
+    {
+      "path": "sdk/ontology/objects/NurserySite.ts",
+      "sha256": "6146ef10c806e50da8be2ee95f6f0f82b8aa9527dc5d52c7fc4b007b49db0fbd"
+    },
+    {
+      "path": "sdk/ontology/objects/SupplyOrder.ts",
+      "sha256": "b37fad0fa704541f3f89b16071b70e4c5b63f0665ac1fe5ea2c1acb720aa0090"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

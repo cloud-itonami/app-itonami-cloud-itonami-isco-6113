@@ -1,0 +1,202 @@
+import type {
+  ActionDefinition,
+  ActionMetadata,
+  ActionParam,
+  ActionReturnTypeForOptions,
+  ApplyActionOptions,
+  ApplyBatchActionOptions,
+} from '@osdk/client';
+import { $osdkMetadata } from '../../OntologyMetadata.js';
+
+export namespace registerNewCrewMember {
+  // Represents the definition of the parameters for the action
+  export type ParamsDefinition = {
+    certificationLevel: {
+      displayName: 'CertificationLevel';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
+    createdAt: {
+      displayName: 'CreatedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    crewId: {
+      displayName: 'CrewId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    crewName: {
+      displayName: 'CrewName';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    egressPermitted: {
+      displayName: 'EgressPermitted';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
+    executionMode: {
+      displayName: 'ExecutionMode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    governanceStatus: {
+      displayName: 'GovernanceStatus';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    hireDate: {
+      displayName: 'HireDate';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    isActive: {
+      displayName: 'IsActive';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    roleCode: {
+      displayName: 'RoleCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    siteId: {
+      displayName: 'SiteId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    taskId: {
+      displayName: 'TaskId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    updatedAt: {
+      displayName: 'UpdatedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    validationDigest: {
+      displayName: 'ValidationDigest';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+  };
+
+  /**
+   * Register a new gardener or nursery grower into the coordination practice.
+   */
+  export interface Params {
+    readonly certificationLevel: ActionParam.PrimitiveType<'integer'>;
+
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly crewId: ActionParam.PrimitiveType<'string'>;
+
+    readonly crewName: ActionParam.PrimitiveType<'string'>;
+
+    readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly executionMode: ActionParam.PrimitiveType<'string'>;
+
+    readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
+
+    readonly hireDate?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly roleCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly siteId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly taskId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly validationDigest: ActionParam.PrimitiveType<'string'>;
+  }
+
+  // Represents a fqn of the action
+  export interface Signatures {
+    /**
+     * Register a new gardener or nursery grower into the coordination practice.
+     */
+    applyAction<OP extends ApplyActionOptions>(
+      args: registerNewCrewMember.Params,
+      options?: OP,
+    ): Promise<ActionReturnTypeForOptions<OP>>;
+
+    batchApplyAction<OP extends ApplyBatchActionOptions>(
+      args: ReadonlyArray<registerNewCrewMember.Params>,
+      options?: OP,
+    ): Promise<ActionReturnTypeForOptions<OP>>;
+  }
+}
+
+/**
+ * Register a new gardener or nursery grower into the coordination practice.
+ *
+ * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
+ * can change the behavior of the applied action. If prefills are configured, null prevents them
+ * from being applied. If a parameter modifies an object's property, null will clear the data from
+ * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"integer">} certificationLevel
+ * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} crewId
+ * @param {ActionParam.PrimitiveType<"string">} crewName
+ * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"timestamp">} [hireDate]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
+ * @param {ActionParam.PrimitiveType<"string">} roleCode
+ * @param {ActionParam.PrimitiveType<"string">} [siteId]
+ * @param {ActionParam.PrimitiveType<"string">} [taskId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
+ * @param {ActionParam.PrimitiveType<"string">} validationDigest
+ */
+export interface registerNewCrewMember extends ActionDefinition<registerNewCrewMember.Signatures> {
+  __DefinitionMetadata?: {
+    apiName: 'registerNewCrewMember';
+    description: 'Register a new gardener or nursery grower into the coordination practice.';
+    displayName: 'Register New Crew Member';
+    modifiedEntities: {
+      CrewMember: {
+        created: true;
+        modified: false;
+      };
+    };
+    parameters: registerNewCrewMember.ParamsDefinition;
+    rid: 'ri.action.register-new-crew-member';
+    status: 'ACTIVE';
+    type: 'action';
+    unsanitizedApiName: 'register-new-crew-member';
+
+    signatures: registerNewCrewMember.Signatures;
+  };
+  apiName: 'registerNewCrewMember';
+  type: 'action';
+  unsanitizedApiName: 'register-new-crew-member';
+  osdkMetadata: typeof $osdkMetadata;
+}
+
+export const registerNewCrewMember: registerNewCrewMember = {
+  apiName: 'registerNewCrewMember',
+  type: 'action',
+  unsanitizedApiName: 'register-new-crew-member',
+  osdkMetadata: $osdkMetadata,
+};
