@@ -1,0 +1,108 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-6113
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.nurseryhorticulturesitecoordination.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-6113")
+  (:iri-base "https://itonami.cloud/ns/nursery-horticulture-site-coordination#")
+
+  (class :nursery-horticulture-site-coordination/NurserySite
+    (:extends [:kotoba/Resource])
+    (:implements [:nursery-horticulture-site-coordination/DomainGovernedArtifact])
+    (:primary-key :nursery-horticulture-site-coordination/siteId)
+    (:required [:nursery-horticulture-site-coordination/siteId :nursery-horticulture-site-coordination/siteName :nursery-horticulture-site-coordination/regionCode :nursery-horticulture-site-coordination/totalAreaHectares :nursery-horticulture-site-coordination/isActive :nursery-horticulture-site-coordination/lastInspection])
+    (:invariant "Every GrowingTask mutation must pass through the NurseryOperationsGovernor before commit; governor decisions are immutable audit records.")
+    (:meaning "governor"))
+
+  (class :nursery-horticulture-site-coordination/CrewMember
+    (:extends [:kotoba/Resource])
+    (:implements [:nursery-horticulture-site-coordination/DomainGovernedArtifact])
+    (:primary-key :nursery-horticulture-site-coordination/crewId)
+    (:required [:nursery-horticulture-site-coordination/crewId :nursery-horticulture-site-coordination/crewName :nursery-horticulture-site-coordination/roleCode :nursery-horticulture-site-coordination/certificationLevel :nursery-horticulture-site-coordination/hireDate :nursery-horticulture-site-coordination/isActive :nursery-horticulture-site-coordination/siteId :nursery-horticulture-site-coordination/taskId])
+    (:invariant "A CrewMember can be assigned to at most one active GrowingTask per site per day to prevent over-allocation.")
+    (:meaning "actor"))
+
+  (class :nursery-horticulture-site-coordination/GrowingTask
+    (:extends [:kotoba/Resource])
+    (:implements [:nursery-horticulture-site-coordination/DomainGovernedArtifact])
+    (:primary-key :nursery-horticulture-site-coordination/taskId)
+    (:required [:nursery-horticulture-site-coordination/taskId :nursery-horticulture-site-coordination/taskDescription :nursery-horticulture-site-coordination/scheduledStart :nursery-horticulture-site-coordination/scheduledEnd :nursery-horticulture-site-coordination/estimatedHours :nursery-horticulture-site-coordination/status :nursery-horticulture-site-coordination/siteId :nursery-horticulture-site-coordination/decisionId])
+    (:invariant "A SupplyOrder cannot be marked fulfilled unless its linked site has an active status and the order date is within the current growing season")
+    (:meaning "invariant"))
+
+  (class :nursery-horticulture-site-coordination/SupplyOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:nursery-horticulture-site-coordination/DomainGovernedArtifact])
+    (:primary-key :nursery-horticulture-site-coordination/orderId)
+    (:required [:nursery-horticulture-site-coordination/orderId :nursery-horticulture-site-coordination/itemDescription :nursery-horticulture-site-coordination/quantity :nursery-horticulture-site-coordination/unitCost :nursery-horticulture-site-coordination/orderDate :nursery-horticulture-site-coordination/isFulfilled :nursery-horticulture-site-coordination/siteId])
+    (:invariant "All physical measurements (soil pH, moisture, growth rate) are recorded via physai_measure.py and must be timestamped before any governor de")
+    (:meaning "probe"))
+
+  (class :nursery-horticulture-site-coordination/GovernorDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:nursery-horticulture-site-coordination/DomainGovernedArtifact])
+    (:primary-key :nursery-horticulture-site-coordination/decisionId)
+    (:required [:nursery-horticulture-site-coordination/decisionId :nursery-horticulture-site-coordination/decisionOutcome :nursery-horticulture-site-coordination/rationale :nursery-horticulture-site-coordination/decisionTimestamp :nursery-horticulture-site-coordination/requiresApproval :nursery-horticulture-site-coordination/governorVersion])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A governance decision record produced by the NurseryOperationsGovernor for a proposed action."))
+
+  (relation :nursery-horticulture-site-coordination/siteHasCrew
+    (:from :nursery-horticulture-site-coordination/NurserySite)
+    (:to :nursery-horticulture-site-coordination/CrewMember)
+    (:foreign-key :nursery-horticulture-site-coordination/siteId))
+
+  (relation :nursery-horticulture-site-coordination/siteHasTask
+    (:from :nursery-horticulture-site-coordination/NurserySite)
+    (:to :nursery-horticulture-site-coordination/GrowingTask)
+    (:foreign-key :nursery-horticulture-site-coordination/siteId))
+
+  (relation :nursery-horticulture-site-coordination/taskAssignedToCrew
+    (:from :nursery-horticulture-site-coordination/GrowingTask)
+    (:to :nursery-horticulture-site-coordination/CrewMember)
+    (:foreign-key :nursery-horticulture-site-coordination/taskId))
+
+  (relation :nursery-horticulture-site-coordination/siteHasSupplyOrder
+    (:from :nursery-horticulture-site-coordination/NurserySite)
+    (:to :nursery-horticulture-site-coordination/SupplyOrder)
+    (:foreign-key :nursery-horticulture-site-coordination/siteId))
+
+  (relation :nursery-horticulture-site-coordination/governorDecisionGovernsTask
+    (:from :nursery-horticulture-site-coordination/GovernorDecision)
+    (:to :nursery-horticulture-site-coordination/GrowingTask)
+    (:foreign-key :nursery-horticulture-site-coordination/decisionId))
+
+  (action :nursery-horticulture-site-coordination/assign-crew-to-task
+    (:target :nursery-horticulture-site-coordination/GrowingTask)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Assign one or more crew members to a growing task, subject to governor approval."))
+
+  (action :nursery-horticulture-site-coordination/create-supply-order
+    (:target :nursery-horticulture-site-coordination/SupplyOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new supply order for nursery inputs linked to a site."))
+
+  (action :nursery-horticulture-site-coordination/escalate-governor-decision
+    (:target :nursery-horticulture-site-coordination/GovernorDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Escalate a governor decision requiring human-in-the-loop approval."))
+
+  (action :nursery-horticulture-site-coordination/complete-growing-task
+    (:target :nursery-horticulture-site-coordination/GrowingTask)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a growing task as completed and record actual labor hours."))
+
+  (action :nursery-horticulture-site-coordination/register-new-crew-member
+    (:target :nursery-horticulture-site-coordination/CrewMember)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a new gardener or nursery grower into the coordination practice."))
+
+)
