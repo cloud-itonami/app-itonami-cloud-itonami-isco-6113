@@ -1,16 +1,17 @@
-export {
-  assignCrewToTask,
-  completeGrowingTask,
-  createSupplyOrder,
-  escalateGovernorDecision,
-  registerNewCrewMember,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
-export { CrewMember, GovernorDecision, GrowingTask, NurserySite, SupplyOrder } from './ontology/objects.js';
+export {
+  RepositoryAnchor,
+  Isco6113ConceptNode,
+  Isco6113CrosswalkEdge,
+  Isco6113Receipt,
+  Isco6113SchemeEntry,
+  BunruiTaikeiScheme,
+} from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
 export * as $Queries from './ontology/queries.js';

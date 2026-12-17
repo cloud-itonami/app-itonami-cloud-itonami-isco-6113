@@ -1,8 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { NurserySite } from './NurserySite.js';
-import type { GrowingTask } from './GrowingTask.js';
+import type { Isco6113ConceptNode } from './Isco6113ConceptNode.js';
+import type { Isco6113Receipt } from './Isco6113Receipt.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { BunruiTaikeiScheme } from './BunruiTaikeiScheme.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,53 +18,55 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CrewMember {
+export namespace Isco6113SchemeEntry {
   export type PropertyKeys =
-    | 'certificationLevel'
+    | 'canonicalParentScheme'
+    | 'canonicalTargetId'
+    | 'codebookDigest'
     | 'createdAt'
-    | 'crewId'
-    | 'crewName'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'hireDate'
-    | 'isActive'
-    | 'roleCode'
-    | 'siteId'
-    | 'taskId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'revisionLabel'
+    | 'schemeCode'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly assignedSite: $SingleLinkAccessor<NurserySite>;
-    readonly tasks: $SingleLinkAccessor<GrowingTask>;
+    readonly canonicalScheme: $SingleLinkAccessor<BunruiTaikeiScheme>;
+    readonly conceptNodes: Isco6113ConceptNode.ObjectSet;
+    readonly persistenceReceipts: Isco6113Receipt.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CertificationLevel'
+     *   display name: 'CanonicalParentScheme'
      */
-    readonly certificationLevel: $PropType['integer'] | undefined;
+    readonly canonicalParentScheme: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CodebookDigest'
+     */
+    readonly codebookDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CrewId'
-     */
-    readonly crewId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'CrewName'
-     */
-    readonly crewName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -84,33 +88,33 @@ export namespace CrewMember {
     /**
      *   property status: active
      *
-     *   display name: 'HireDate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly hireDate: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RoleCode'
+     *   display name: 'RevisionLabel'
      */
-    readonly roleCode: $PropType['string'] | undefined;
+    readonly revisionLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SiteId'
+     *   display name: 'SchemeCode'
      */
-    readonly siteId: $PropType['string'] | undefined;
+    readonly schemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TaskId'
+     *   display name: 'SchemeEntryId'
      */
-    readonly taskId: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -126,35 +130,35 @@ export namespace CrewMember {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CrewMember, CrewMember.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco6113SchemeEntry, Isco6113SchemeEntry.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CrewMember.Props = keyof CrewMember.Props,
-  > = $Osdk.Instance<CrewMember, OPTIONS, K>;
+    K extends keyof Isco6113SchemeEntry.Props = keyof Isco6113SchemeEntry.Props,
+  > = $Osdk.Instance<Isco6113SchemeEntry, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CrewMember.Props = keyof CrewMember.Props,
+    K extends keyof Isco6113SchemeEntry.Props = keyof Isco6113SchemeEntry.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CrewMember extends $ObjectTypeDefinition {
+export interface Isco6113SchemeEntry extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CrewMember';
-  primaryKeyApiName: 'crewId';
+  apiName: 'Isco6113SchemeEntry';
+  primaryKeyApiName: 'schemeEntryId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CrewMember.ObjectSet;
-    props: CrewMember.Props;
-    linksType: CrewMember.Links;
-    strictProps: CrewMember.StrictProps;
-    requiredProps: 'crewId';
-    apiName: 'CrewMember';
-    description: 'An individual gardener, horticultural worker, or nursery grower assigned to a site.';
-    displayName: 'Crew Member';
+    objectSet: Isco6113SchemeEntry.ObjectSet;
+    props: Isco6113SchemeEntry.Props;
+    linksType: Isco6113SchemeEntry.Links;
+    strictProps: Isco6113SchemeEntry.StrictProps;
+    requiredProps: 'schemeEntryId';
+    apiName: 'Isco6113SchemeEntry';
+    description: 'Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (ISCO-6113).';
+    displayName: 'ISCO-6113 Scheme Entry';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -162,43 +166,45 @@ export interface CrewMember extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      assignedSite: $ObjectMetadata.Link<NurserySite, false>;
-      tasks: $ObjectMetadata.Link<GrowingTask, false>;
+      canonicalScheme: $ObjectMetadata.Link<BunruiTaikeiScheme, false>;
+      conceptNodes: $ObjectMetadata.Link<Isco6113ConceptNode, true>;
+      persistenceReceipts: $ObjectMetadata.Link<Isco6113Receipt, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'crewId';
+    primaryKeyApiName: 'schemeEntryId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CertificationLevel'
+       *   display name: 'CanonicalParentScheme'
        */
-      certificationLevel: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalParentScheme: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CodebookDigest'
+       */
+      codebookDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CrewId'
-       */
-      crewId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CrewName'
-       */
-      crewName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -220,33 +226,33 @@ export interface CrewMember extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HireDate'
+       *   display name: 'OntologyVerificationState'
        */
-      hireDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'RepositoryAnchorId'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RoleCode'
+       *   display name: 'RevisionLabel'
        */
-      roleCode: $PropertyDef<'string', 'nullable', 'single'>;
+      revisionLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SiteId'
+       *   display name: 'SchemeCode'
        */
-      siteId: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TaskId'
+       *   display name: 'SchemeEntryId'
        */
-      taskId: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -260,21 +266,21 @@ export interface CrewMember extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.CrewMember';
+    rid: 'ri.Isco6113SchemeEntry';
     status: 'ACTIVE';
-    titleProperty: 'crewId';
+    titleProperty: 'schemeEntryId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CrewMember = {
+export const Isco6113SchemeEntry = {
   type: 'object',
-  apiName: 'CrewMember',
+  apiName: 'Isco6113SchemeEntry',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'crewId',
+  primaryKeyApiName: 'schemeEntryId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CrewMember',
+    rid: 'ri.Isco6113SchemeEntry',
   },
-} satisfies CrewMember & { internalDoNotUseMetadata: { rid: string } } as CrewMember;
+} satisfies Isco6113SchemeEntry & { internalDoNotUseMetadata: { rid: string } } as Isco6113SchemeEntry;

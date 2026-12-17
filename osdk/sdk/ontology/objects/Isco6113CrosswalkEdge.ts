@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CrewMember } from './CrewMember.js';
-import type { GrowingTask } from './GrowingTask.js';
-import type { SupplyOrder } from './SupplyOrder.js';
+import type { Isco6113ConceptNode } from './Isco6113ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,34 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace NurserySite {
+export namespace Isco6113CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'lastInspection'
-    | 'regionCode'
-    | 'siteId'
-    | 'siteName'
-    | 'totalAreaHectares'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly crewMembers: CrewMember.ObjectSet;
-    readonly supplyOrders: SupplyOrder.ObjectSet;
-    readonly tasks: GrowingTask.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isco6113ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -66,39 +82,33 @@ export namespace NurserySite {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'MappingRelation'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastInspection'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastInspection: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegionCode'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly regionCode: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SiteId'
+     *   display name: 'TargetConceptCode'
      */
-    readonly siteId: $PropType['string'];
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SiteName'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly siteName: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'TotalAreaHectares'
-     */
-    readonly totalAreaHectares: $PropType['double'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,35 +124,35 @@ export namespace NurserySite {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<NurserySite, NurserySite.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco6113CrosswalkEdge, Isco6113CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof NurserySite.Props = keyof NurserySite.Props,
-  > = $Osdk.Instance<NurserySite, OPTIONS, K>;
+    K extends keyof Isco6113CrosswalkEdge.Props = keyof Isco6113CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco6113CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof NurserySite.Props = keyof NurserySite.Props,
+    K extends keyof Isco6113CrosswalkEdge.Props = keyof Isco6113CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface NurserySite extends $ObjectTypeDefinition {
+export interface Isco6113CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'NurserySite';
-  primaryKeyApiName: 'siteId';
+  apiName: 'Isco6113CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: NurserySite.ObjectSet;
-    props: NurserySite.Props;
-    linksType: NurserySite.Links;
-    strictProps: NurserySite.StrictProps;
-    requiredProps: 'siteId';
-    apiName: 'NurserySite';
-    description: 'A physical horticultural or nursery growing site managed under the coordination practice.';
-    displayName: 'Nursery Site';
+    objectSet: Isco6113CrosswalkEdge.ObjectSet;
+    props: Isco6113CrosswalkEdge.Props;
+    linksType: Isco6113CrosswalkEdge.Links;
+    strictProps: Isco6113CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco6113CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-6113 concepts to external registries.';
+    displayName: 'ISCO-6113 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -150,26 +160,42 @@ export interface NurserySite extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      crewMembers: $ObjectMetadata.Link<CrewMember, true>;
-      supplyOrders: $ObjectMetadata.Link<SupplyOrder, true>;
-      tasks: $ObjectMetadata.Link<GrowingTask, true>;
+      sourceConcept: $ObjectMetadata.Link<Isco6113ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'siteId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,39 +217,33 @@ export interface NurserySite extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'MappingRelation'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastInspection'
+       *   display name: 'OntologyVerificationState'
        */
-      lastInspection: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegionCode'
+       *   display name: 'RepositoryAnchorId'
        */
-      regionCode: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SiteId'
+       *   display name: 'TargetConceptCode'
        */
-      siteId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SiteName'
+       *   display name: 'TargetSchemeCode'
        */
-      siteName: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'TotalAreaHectares'
-       */
-      totalAreaHectares: $PropertyDef<'double', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -237,21 +257,21 @@ export interface NurserySite extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.NurserySite';
+    rid: 'ri.Isco6113CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'siteId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const NurserySite = {
+export const Isco6113CrosswalkEdge = {
   type: 'object',
-  apiName: 'NurserySite',
+  apiName: 'Isco6113CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'siteId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.NurserySite',
+    rid: 'ri.Isco6113CrosswalkEdge',
   },
-} satisfies NurserySite & { internalDoNotUseMetadata: { rid: string } } as NurserySite;
+} satisfies Isco6113CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco6113CrosswalkEdge;
