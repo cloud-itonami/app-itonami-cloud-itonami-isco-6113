@@ -8,32 +8,32 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace registerNewCrewMember {
+export namespace confirmTaxonomyScheme {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    certificationLevel: {
-      displayName: 'CertificationLevel';
+    canonicalParentScheme: {
+      displayName: 'CanonicalParentScheme';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    codebookDigest: {
+      displayName: 'CodebookDigest';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    crewId: {
-      displayName: 'CrewId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    crewName: {
-      displayName: 'CrewName';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -53,34 +53,34 @@ export namespace registerNewCrewMember {
       nullable: false;
       type: 'string';
     };
-    hireDate: {
-      displayName: 'HireDate';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
-    isActive: {
-      displayName: 'IsActive';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    roleCode: {
-      displayName: 'RoleCode';
+    revisionLabel: {
+      displayName: 'RevisionLabel';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    schemeCode: {
+      displayName: 'SchemeCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    siteId: {
-      displayName: 'SiteId';
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
       multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    taskId: {
-      displayName: 'TaskId';
-      multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'string';
     };
     updatedAt: {
@@ -98,16 +98,16 @@ export namespace registerNewCrewMember {
   };
 
   /**
-   * Register a new gardener or nursery grower into the coordination practice.
+   * Confirm ISCO-6113 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
    */
   export interface Params {
-    readonly certificationLevel: ActionParam.PrimitiveType<'integer'>;
+    readonly canonicalParentScheme: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly codebookDigest: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly crewId: ActionParam.PrimitiveType<'string'>;
-
-    readonly crewName: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -115,15 +115,15 @@ export namespace registerNewCrewMember {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly hireDate?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly roleCode: ActionParam.PrimitiveType<'string'>;
+    readonly revisionLabel?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly siteId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly schemeCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly taskId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly schemeEntryId: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -133,70 +133,70 @@ export namespace registerNewCrewMember {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Register a new gardener or nursery grower into the coordination practice.
+     * Confirm ISCO-6113 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: registerNewCrewMember.Params,
+      args: confirmTaxonomyScheme.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<registerNewCrewMember.Params>,
+      args: ReadonlyArray<confirmTaxonomyScheme.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Register a new gardener or nursery grower into the coordination practice.
+ * Confirm ISCO-6113 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"integer">} certificationLevel
+ * @param {ActionParam.PrimitiveType<"string">} canonicalParentScheme
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} codebookDigest
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} crewId
- * @param {ActionParam.PrimitiveType<"string">} crewName
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [hireDate]
- * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
- * @param {ActionParam.PrimitiveType<"string">} roleCode
- * @param {ActionParam.PrimitiveType<"string">} [siteId]
- * @param {ActionParam.PrimitiveType<"string">} [taskId]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [revisionLabel]
+ * @param {ActionParam.PrimitiveType<"string">} schemeCode
+ * @param {ActionParam.PrimitiveType<"string">} schemeEntryId
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface registerNewCrewMember extends ActionDefinition<registerNewCrewMember.Signatures> {
+export interface confirmTaxonomyScheme extends ActionDefinition<confirmTaxonomyScheme.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'registerNewCrewMember';
-    description: 'Register a new gardener or nursery grower into the coordination practice.';
-    displayName: 'Register New Crew Member';
+    apiName: 'confirmTaxonomyScheme';
+    description: 'Confirm ISCO-6113 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.';
+    displayName: 'Confirm Taxonomy Scheme';
     modifiedEntities: {
-      CrewMember: {
+      Isco6113SchemeEntry: {
         created: true;
         modified: false;
       };
     };
-    parameters: registerNewCrewMember.ParamsDefinition;
-    rid: 'ri.action.register-new-crew-member';
+    parameters: confirmTaxonomyScheme.ParamsDefinition;
+    rid: 'ri.action.confirm-taxonomy-scheme';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'register-new-crew-member';
+    unsanitizedApiName: 'confirm-taxonomy-scheme';
 
-    signatures: registerNewCrewMember.Signatures;
+    signatures: confirmTaxonomyScheme.Signatures;
   };
-  apiName: 'registerNewCrewMember';
+  apiName: 'confirmTaxonomyScheme';
   type: 'action';
-  unsanitizedApiName: 'register-new-crew-member';
+  unsanitizedApiName: 'confirm-taxonomy-scheme';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const registerNewCrewMember: registerNewCrewMember = {
-  apiName: 'registerNewCrewMember',
+export const confirmTaxonomyScheme: confirmTaxonomyScheme = {
+  apiName: 'confirmTaxonomyScheme',
   type: 'action',
-  unsanitizedApiName: 'register-new-crew-member',
+  unsanitizedApiName: 'confirm-taxonomy-scheme',
   osdkMetadata: $osdkMetadata,
 };

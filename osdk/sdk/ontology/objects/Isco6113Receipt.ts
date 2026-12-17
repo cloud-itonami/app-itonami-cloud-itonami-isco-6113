@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { NurserySite } from './NurserySite.js';
-import type { CrewMember } from './CrewMember.js';
-import type { GovernorDecision } from './GovernorDecision.js';
+import type { Isco6113SchemeEntry } from './Isco6113SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,30 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace GrowingTask {
+export namespace Isco6113Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'decisionId'
     | 'egressPermitted'
-    | 'estimatedHours'
     | 'executionMode'
     | 'governanceStatus'
-    | 'scheduledEnd'
-    | 'scheduledStart'
-    | 'siteId'
-    | 'status'
-    | 'taskDescription'
-    | 'taskId'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly assignedCrewMembers: CrewMember.ObjectSet;
-    readonly governingDecision: $SingleLinkAccessor<GovernorDecision>;
-    readonly site: $SingleLinkAccessor<NurserySite>;
+    readonly schemeEntry: $SingleLinkAccessor<Isco6113SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -50,21 +52,9 @@ export namespace GrowingTask {
     /**
      *   property status: active
      *
-     *   display name: 'DecisionId'
-     */
-    readonly decisionId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EstimatedHours'
-     */
-    readonly estimatedHours: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -80,39 +70,39 @@ export namespace GrowingTask {
     /**
      *   property status: active
      *
-     *   display name: 'ScheduledEnd'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly scheduledEnd: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScheduledStart'
+     *   display name: 'ReceiptId'
      */
-    readonly scheduledStart: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'SiteId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly siteId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'RootCid'
      */
-    readonly status: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TaskDescription'
+     *   display name: 'SchemeEntryId'
      */
-    readonly taskDescription: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TaskId'
+     *   display name: 'StorageBackend'
      */
-    readonly taskId: $PropType['string'];
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -125,38 +115,44 @@ export namespace GrowingTask {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<GrowingTask, GrowingTask.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco6113Receipt, Isco6113Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof GrowingTask.Props = keyof GrowingTask.Props,
-  > = $Osdk.Instance<GrowingTask, OPTIONS, K>;
+    K extends keyof Isco6113Receipt.Props = keyof Isco6113Receipt.Props,
+  > = $Osdk.Instance<Isco6113Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof GrowingTask.Props = keyof GrowingTask.Props,
+    K extends keyof Isco6113Receipt.Props = keyof Isco6113Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface GrowingTask extends $ObjectTypeDefinition {
+export interface Isco6113Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'GrowingTask';
-  primaryKeyApiName: 'taskId';
+  apiName: 'Isco6113Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: GrowingTask.ObjectSet;
-    props: GrowingTask.Props;
-    linksType: GrowingTask.Links;
-    strictProps: GrowingTask.StrictProps;
-    requiredProps: 'taskId';
-    apiName: 'GrowingTask';
-    description: 'A scheduled horticultural or nursery task such as planting, pruning, or harvesting.';
-    displayName: 'Growing Task';
+    objectSet: Isco6113Receipt.ObjectSet;
+    props: Isco6113Receipt.Props;
+    linksType: Isco6113Receipt.Links;
+    strictProps: Isco6113Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco6113Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-6113.';
+    displayName: 'ISCO-6113 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -164,20 +160,24 @@ export interface GrowingTask extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      assignedCrewMembers: $ObjectMetadata.Link<CrewMember, true>;
-      governingDecision: $ObjectMetadata.Link<GovernorDecision, false>;
-      site: $ObjectMetadata.Link<NurserySite, false>;
+      schemeEntry: $ObjectMetadata.Link<Isco6113SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'taskId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -187,21 +187,9 @@ export interface GrowingTask extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DecisionId'
-       */
-      decisionId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EstimatedHours'
-       */
-      estimatedHours: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -217,39 +205,39 @@ export interface GrowingTask extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ScheduledEnd'
+       *   display name: 'OntologyVerificationState'
        */
-      scheduledEnd: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScheduledStart'
+       *   display name: 'ReceiptId'
        */
-      scheduledStart: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SiteId'
+       *   display name: 'RepositoryAnchorId'
        */
-      siteId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'RootCid'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TaskDescription'
+       *   display name: 'SchemeEntryId'
        */
-      taskDescription: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TaskId'
+       *   display name: 'StorageBackend'
        */
-      taskId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -262,22 +250,28 @@ export interface GrowingTask extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.GrowingTask';
+    rid: 'ri.Isco6113Receipt';
     status: 'ACTIVE';
-    titleProperty: 'taskId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const GrowingTask = {
+export const Isco6113Receipt = {
   type: 'object',
-  apiName: 'GrowingTask',
+  apiName: 'Isco6113Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'taskId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.GrowingTask',
+    rid: 'ri.Isco6113Receipt',
   },
-} satisfies GrowingTask & { internalDoNotUseMetadata: { rid: string } } as GrowingTask;
+} satisfies Isco6113Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco6113Receipt;
